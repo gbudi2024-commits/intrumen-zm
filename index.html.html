@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gugus Zaenal Mustofa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --persib-blue: #00449E;
+            --persib-dark: #002F6C;
+            --persib-gold: #FBBF24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #0f172a;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom Segmented Score Buttons (Biru Persib Theme) */
+        .score-radio:checked + label {
+            background: linear-gradient(135deg, #00449E 0%, #002F6C 100%);
+            color: #ffffff;
+            border-color: #002F6C;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0, 68, 158, 0.28);
+            transform: translateY(-1px);
+        }
+        .score-radio-0:checked + label {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            border-color: #991b1b;
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+        }
+        .score-radio-1:checked + label {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            border-color: #b45309;
+            box-shadow: 0 4px 10px rgba(217, 119, 6, 0.25);
+        }
+        .score-radio-2:checked + label {
+            background: linear-gradient(135deg, #00449E 0%, #002F6C 100%);
+            border-color: #002F6C;
+            box-shadow: 0 4px 10px rgba(0, 68, 158, 0.32);
+        }
+
+        /* Hide Scrollbar for Tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Print Media Styling untuk Dokumen Resmi A4 (Bersih Tanpa Logo) */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm 12mm 10mm 12mm;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 9pt;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            /* Sembunyikan badge bawaan hosting Netlify saat dicetak */
+            iframe, div[style*="z-index: 99999"], div[style*="position: fixed"] {
+                display: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-container {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                background: #ffffff !important;
+            }
+            table.print-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 8.2pt;
+            }
+            table.print-table th, table.print-table td {
+                border: 1px solid #000000 !important;
+                padding: 2.5px 5px !important;
+            }
+            table.print-table tfoot {
+                display: table-row-group !important;
+            }
+            table.print-table tr {
+                page-break-inside: avoid !important;
+            }
+            .avoid-break {
+                page-break-inside: avoid;
+                page-break-before: auto;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col pb-24">
+
+    <!-- Initial Loading Overlay saat menarik data awal dari database -->
+    <div id="initial-loading-overlay" class="fixed inset-0 z-50 bg-gradient-to-br from-[#001D44] via-[#002F6C] to-[#00449E] flex flex-col items-center justify-center text-white px-6 transition-opacity duration-500 no-print">
+        <div class="max-w-sm w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-7 text-center shadow-2xl space-y-5">
+            <div class="relative w-16 h-16 mx-auto">
+                <div class="absolute inset-0 rounded-full border-4 border-white/20"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-t-amber-400 border-r-amber-400 border-b-transparent border-l-transparent animate-spin"></div>
+                <div class="absolute inset-2 rounded-full bg-white flex items-center justify-center shadow-inner overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/d/1CECWGFH5t1mU8iu-m5uhWkJ8YG7nNfpO"
+                         alt="Logo"
+                         onerror="this.onerror=null; this.src='https://placehold.co/64x64/00449E/FBBF24?text=ZM';"
+                         class="w-full h-full object-contain">
+                </div>
+            </div>
+            <div class="space-y-1.5">
+                <span class="inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-400 text-[#002F6C]">
+                    Gugus KH. Zaenal Mustofa
+                </span>
+                <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+                    Memuat Data Database...
+                </h2>
+                <p id="loading-status-text" class="text-xs text-blue-100 leading-relaxed">
+                    Sedang mengambil daftar Sekolah &amp; Pengawas dari server Google Sheets, mohon tunggu sebentar.
+                </p>
+            </div>
+            <div class="w-full bg-white/15 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-amber-400 h-full w-2/3 rounded-full animate-pulse"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast" class="fixed top-5 right-5 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 no-print">
+        <div id="toast-box" class="bg-[#002F6C] text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 border border-amber-400/40">
+            <i id="toast-icon" data-lucide="check-circle-2" class="w-5 h-5 text-amber-400 shrink-0"></i>
+            <span id="toast-message" class="text-xs sm:text-sm font-medium">Notifikasi</span>
+        </div>
+    </div>
+
+    <!-- Header Utama Biru Persib (Hanya Tampil di Layar - No Print) -->
+    <header class="bg-gradient-to-r from-[#002F6C] via-[#00449E] to-[#002252] text-white shadow-lg border-b-4 border-amber-400 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-3.5 sm:gap-4">
+                    <!-- Logo dari Google Drive (Tampil di Web Header saja) -->
+                    <div class="bg-white/95 p-1.5 sm:p-2 rounded-2xl shadow-md border-2 border-amber-400/80 shrink-0 flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 overflow-hidden">
+                        <img src="https://lh3.googleusercontent.com/d/1CECWGFH5t1mU8iu-m5uhWkJ8YG7nNfpO"
+                             alt="Logo Instansi"
+                             onerror="this.onerror=null; this.src='https://placehold.co/80x80/00449E/FBBF24?text=PKPS';"
+                             class="w-full h-full object-contain rounded-xl">
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider bg-amber-400 text-[#002F6C] px-2.5 py-0.5 rounded-full shadow-sm">
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i> Tahun 2026
+                            </span>
+                            <span class="text-xs font-medium text-blue-100 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/15">
+                                Database Gugus KH. Zaenal Mustofa •
+                            </span>
+                        </div>
+                        <h1 class="text-base sm:text-xl md:text-2xl font-extrabold tracking-tight text-white mt-1 leading-snug">
+                            Instrumen Penilaian Perilaku Pengawas Sekolah (ZM)
+                        </h1>
+                        <p class="text-xs text-blue-200 hidden sm:block">
+                            Penilaian Kinerja Pengawas Sekolah (PKPS) oleh Kepala Sekolah, Guru &amp; Tenaga Kependidikan
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Status Koneksi & Tombol Cepat -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <div id="connection-pill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-medium backdrop-blur-sm">
+                        <span id="connection-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span id="connection-text">Mode Lokal / Fallback</span>
+                    </div>
+                    <button onclick="printDocument()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#002F6C] text-xs sm:text-sm font-bold transition shadow-md">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        Cetak Formulir
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigasi 4 Tab Utama -->
+        <div class="bg-[#001D44]/70 border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <nav class="flex overflow-x-auto no-scrollbar py-1.5 gap-1.5" aria-label="Tabs">
+                    <button onclick="switchTab('identitas')" id="tab-btn-identitas" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                        <i data-lucide="school" class="w-4 h-4"></i>
+                        1. Identitas Sekolah &amp; Penilai
+                    </button>
+                    <button onclick="switchTab('instrumen')" id="tab-btn-instrumen" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                        <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                        2. Formulir 35 Indikator
+                        <span id="tab-badge-progress" class="ml-1 px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-400 text-[#002F6C]">0/35</span>
+                    </button>
+                    <button onclick="switchTab('rekap')" id="tab-btn-rekap" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                        <i data-lucide="database" class="w-4 h-4"></i>
+                        3. Rekapitulasi &amp; Cetak
+                    </button>
+                    <button onclick="switchTab('pengaturan')" id="tab-btn-pengaturan" class="hidden tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                        <i data-lucide="settings" class="w-4 h-4"></i>
+                        4. Koneksi Google Sheets
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 print-container">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: IDENTITAS SEKOLAH (EKSKLUSIF DROPDOWN SHEETS)      -->
+        <!-- ========================================================= -->
+        <section id="view-identitas" class="tab-view space-y-6 no-print">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <!-- Kolom Kiri (7 kolom): Identitas Sekolah & Penilai -->
+                <div class="lg:col-span-7 bg-white rounded-3xl shadow-sm border border-slate-200/90 p-6 sm:p-7 space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-blue-50 text-[#00449E] flex items-center justify-center border border-blue-100">
+                                <i data-lucide="building-2" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-base sm:text-lg font-bold text-slate-900">Identitas Satuan Pendidikan &amp; Penilai</h2>
+                                <p class="text-xs text-slate-500">Pilih nama sekolah dari <code class="text-[#00449E] font-semibold">users</code> Database.</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="fetchSchoolsFromSheets(true)" id="btn-reload-schools" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#00449E] border border-blue-200 text-xs font-semibold transition self-start sm:self-auto">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            Muat Ulang Daftar Sekolah
+                        </button>
+                    </div>
+
+                    <!-- Dropdown Eksklusif Nama Sekolah (Tanpa Input Manual) -->
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-blue-50/90 to-slate-50 border border-blue-200/80 space-y-3.5">
+                            <div>
+                                <label for="select_school" class="block text-xs font-bold uppercase tracking-wider text-[#002F6C] mb-1.5">
+                                    Nama Sekolah <span class="text-rose-600">*</span>
+                                </label>
+                                <div class="relative">
+                                    <select id="select_school" onchange="handleSchoolSelect(this.value)" class="w-full appearance-none rounded-xl border-2 border-blue-200 bg-white pl-4 pr-10 py-3 text-sm font-semibold text-slate-900 focus:border-[#00449E] focus:outline-none shadow-sm transition">
+                                        <!-- Diisi dinamis dari master tab users -->
+                                    </select>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                </div>
+                                <p id="school-source-hint" class="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1">
+                                    <i data-lucide="info" class="w-3.5 h-3.5 text-[#00449E]"></i>
+                                    <span>Menampilkan daftar sekolah terdaftar pada tab <strong>users</strong>.</span>
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">NPSN (Otomatis)</label>
+                                    <input type="text" id="input_npsn" readonly placeholder="Otomatis terisi" class="w-full rounded-xl border border-slate-200 bg-slate-100/90 px-3.5 py-2.5 text-sm font-mono font-semibold text-slate-700 cursor-not-allowed focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Kecamatan (Otomatis)</label>
+                                    <input type="text" id="input_district" readonly placeholder="Otomatis terisi" class="w-full rounded-xl border border-slate-200 bg-slate-100/90 px-3.5 py-2.5 text-sm font-semibold text-slate-700 cursor-not-allowed focus:outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pilihan Peran Penilai -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                                Peran / Jabatan Responden Penilai <span class="text-rose-600">*</span>
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="role-selector-grid">
+                                <!-- Diisi via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Nama & NIP Penilai -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                            <div>
+                                <label for="input_evaluator_name" class="block text-xs font-semibold text-slate-700 mb-1">
+                                    Nama Lengkap &amp; Gelar Penilai <span class="text-rose-600">*</span>
+                                </label>
+                                <input type="text" id="input_evaluator_name" oninput="syncFormState()" placeholder="Contoh:  Martsa R. Lestari, S.Pd." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#00449E] focus:outline-none">
+                            </div>
+                            <div>
+                                <label for="input_evaluator_nip" class="block text-xs font-semibold text-slate-700 mb-1">
+                                    NIP Penilai <span class="text-slate-400 font-normal">(isi "-" jika non-ASN)</span>
+                                </label>
+                                <input type="text" id="input_evaluator_nip" oninput="syncFormState()" placeholder="Contoh: 197805122005011008" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#00449E] focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="input_eval_date" class="block text-xs font-semibold text-slate-700 mb-1">
+                                    Tempat &amp; Tanggal Penilaian
+                                </label>
+                                <input type="text" id="input_eval_date" oninput="syncFormState()" value="Cikalongwetan, 01 Desember 2026" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#00449E] focus:outline-none">
+                            </div>
+                            <div>
+                                <label for="input_kabkota" class="block text-xs font-semibold text-slate-700 mb-1">
+                                    Kabupaten / Kota
+                                </label>
+                                <input type="text" id="input_kabkota" oninput="syncFormState()" value="Bandung Barat" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#00449E] focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan (5 kolom): Identitas Pengawas Sekolah (Eksklusif Dropdown Sheet Pengawas) -->
+                <div class="lg:col-span-5 bg-white rounded-3xl shadow-sm border border-slate-200/90 p-6 sm:p-7 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200">
+                                    <i data-lucide="user-check" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Pengawas Sekolah yang Dinilai</h2>
+                                    <p class="text-xs text-slate-500">Pilih pengawas dari database <code class="text-[#FFFFFF] font-semibold">Pengawas</code>.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/70 to-slate-50 border border-amber-200/80 space-y-3">
+                            <div>
+                                <label for="select_supervisor" class="block text-xs font-bold uppercase tracking-wider text-[#002F6C] mb-1.5">
+                                    Nama Pengawas Sekolah <span class="text-rose-600">*</span>
+                                </label>
+                                <div class="relative">
+                                    <select id="select_supervisor" onchange="handleSupervisorSelect(this.value)" class="w-full appearance-none rounded-xl border-2 border-amber-300 bg-white pl-4 pr-10 py-3 text-sm font-semibold text-slate-900 focus:border-[#00449E] focus:outline-none shadow-sm transition">
+                                        <!-- Diisi dinamis dari master tab Pengawas -->
+                                    </select>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                </div>
+                                <p id="supervisor-source-hint" class="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1">
+                                    <i data-lucide="info" class="w-3.5 h-3.5 text-amber-600"></i>
+                                    <span>Menampilkan daftar pengawas dari tab <strong>Pengawas</strong>.</span>
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">NIP Pengawas (Otomatis)</label>
+                                    <input type="text" id="input_sup_nip" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100/90 px-3 py-2 text-xs sm:text-sm font-mono font-semibold text-slate-700 cursor-not-allowed focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Pangkat / Golongan (Otomatis)</label>
+                                    <input type="text" id="input_sup_rank" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100/90 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 cursor-not-allowed focus:outline-none">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Tempat, Tanggal Lahir</label>
+                                    <input type="text" id="input_sup_ttl" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100/90 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 cursor-not-allowed focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">TMT Pengawas</label>
+                                    <input type="text" id="input_sup_tmt" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100/90 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 cursor-not-allowed focus:outline-none">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Masa Kerja</label>
+                                    <input type="text" id="input_sup_work" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100/90 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 cursor-not-allowed focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Unit Kerja</label>
+                                    <input type="text" id="input_sup_unit" readonly value="Dinas Pendidikan" class="w-full rounded-xl border border-slate-200 bg-slate-100/90 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 cursor-not-allowed focus:outline-none">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100">
+                        <button onclick="switchTab('instrumen')" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-[#00449E] to-[#002F6C] hover:from-[#0052BD] hover:to-[#003A85] text-white text-sm font-bold shadow-md transition">
+                            Mulai Isi 35 Indikator Penilaian
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-amber-400"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: FORMULIR PENILAIAN 35 INDIKATOR                    -->
+        <!-- ========================================================= -->
+        <section id="view-instrumen" class="tab-view hidden space-y-6 no-print">
+            <!-- Banner Konteks Responden & Tombol Bantu -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="form-badge-role" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-[#002F6C]">
+                            Peran: Guru
+                        </span>
+                        <span id="form-badge-school" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900">
+                            Sekolah: -
+                        </span>
+                    </div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 pt-1">
+                        Penilaian Perilaku Kerja Pengawas Sekolah (35 Indikator)
+                    </h2>
+                    <p class="text-xs text-slate-500">
+                        Skor <strong>2</strong> = Selalu / Sangat Baik &bull; Skor <strong>1</strong> = Kadang-kadang / Cukup &bull; Skor <strong>0</strong> = Tidak Pernah / Kurang
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="fillAllScores(2)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#00449E] border border-blue-200 text-xs font-bold transition">
+                        <i data-lucide="check-check" class="w-4 h-4"></i>
+                        Isi Semua Skor 2
+                    </button>
+                    <button onclick="resetScores()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-semibold transition">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        Reset Skor
+                    </button>
+                </div>
+            </div>
+
+            <!-- Container Kartu 5 Aspek & 35 Indikator -->
+            <div id="aspects-container" class="space-y-6">
+                <!-- Diisi dinamis via JavaScript -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: REKAPITULASI LIVE & LEMBAR CETAK RESMI (TANPA LOGO)-->
+        <!-- ========================================================= -->
+        <section id="view-rekap" class="tab-view hidden space-y-6">
+            <!-- Gate Kunci PIN Admin -->
+            <div id="admin-lock-screen" class="max-w-md mx-auto bg-white rounded-3xl shadow-md border border-slate-200 p-7 text-center space-y-5 my-6 no-print">
+                <div class="w-14 h-14 rounded-2xl bg-blue-50 text-[#00449E] border border-blue-200 flex items-center justify-center mx-auto shadow-sm">
+                    <i data-lucide="lock" class="w-7 h-7"></i>
+                </div>
+                <div class="space-y-1.5">
+                    <h2 class="text-lg font-extrabold text-slate-900">Akses Khusus Admin</h2>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Halaman Rekapitulasi Database &amp; Cetak Dokumen dilindungi PIN. Masukkan PIN Admin untuk membuka data.
+                    </p>
+                </div>
+                <form onsubmit="unlockAdminRekap(event)" class="space-y-3.5 text-left">
+                    <div>
+                        <label for="input_admin_pin" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            PIN Admin
+                        </label>
+                        <input type="password" id="input_admin_pin" placeholder="Masukkan PIN Admin..." autocomplete="off"
+                            class="w-full rounded-xl border-2 border-slate-300 bg-slate-50 px-4 py-3 text-center text-base font-bold tracking-widest focus:border-[#00449E] focus:bg-white focus:outline-none transition">
+                    </div>
+                    <button type="submit"
+                        class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#00449E] to-[#002F6C] hover:from-[#0052BD] hover:to-[#003A85] text-white text-sm font-bold shadow-md transition">
+                        <i data-lucide="unlock" class="w-4 h-4 text-amber-400"></i>
+                        Buka Rekapitulasi
+                    </button>
+                </form>
+            </div>
+
+            <!-- Konten Utama Rekap (Tersembunyi sampai PIN benar) -->
+            <div id="admin-rekap-content" class="hidden space-y-6">
+            <!-- Panel Filter & Database Live dari Google Sheets (No Print) -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 space-y-5 no-print">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="database" class="w-5 h-5 text-[#00449E]"></i>
+                            Rekapitulasi Database Multi-Sekolah (Google Sheets)
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Menampilkan hasil kiriman seluruh sekolah secara real-time dari tab <code class="font-semibold text-[#00449E]">Database_Rekap</code>.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="lockAdminRekap()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-bold transition">
+                            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                            Kunci Tab
+                        </button>
+                        <button onclick="fetchDatabaseRecords(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#00449E] hover:bg-[#002F6C] text-white text-xs font-bold transition shadow-sm">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            Refresh Data
+                        </button>
+                        <button onclick="printDocument()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#002F6C] text-xs font-bold transition shadow-sm">
+                            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                            Cetak Lembar Penilaian Saat Ini
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter Rekapitulasi -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Filter Sekolah</label>
+                        <select id="filter_school" onchange="renderDatabaseTable()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-[#00449E] focus:outline-none">
+                            <option value="">Semua Sekolah</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Filter Pengawas</label>
+                        <select id="filter_supervisor" onchange="renderDatabaseTable()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-[#00449E] focus:outline-none">
+                            <option value="">Semua Pengawas</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Filter Peran Penilai</label>
+                        <select id="filter_role" onchange="renderDatabaseTable()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-[#00449E] focus:outline-none">
+                            <option value="">Semua Peran</option>
+                            <option value="Kepala Sekolah">Kepala Sekolah</option>
+                            <option value="Guru">Guru</option>
+                            <option value="Tenaga Administrasi Sekolah">Tenaga Administrasi Sekolah</option>
+                            <option value="Tenaga Perpustakaan Sekolah">Tenaga Perpustakaan Sekolah</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tabel Live Database -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead>
+                            <tr class="bg-[#002F6C] text-white">
+                                <th class="px-3.5 py-3 font-semibold">Waktu / ID</th>
+                                <th class="px-3.5 py-3 font-semibold">Sekolah &amp; NPSN</th>
+                                <th class="px-3.5 py-3 font-semibold">Peran &amp; Nama Penilai</th>
+                                <th class="px-3.5 py-3 font-semibold">Pengawas Dinilai</th>
+                                <th class="px-3.5 py-3 text-center font-semibold">Total Skor</th>
+                                <th class="px-3.5 py-3 text-center font-semibold">Nilai Akhir</th>
+                                <th class="px-3.5 py-3 text-center font-semibold">Predikat</th>
+                                <th class="px-3.5 py-3 text-center font-semibold">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="db-records-tbody" class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td colspan="8" class="px-4 py-8 text-center text-slate-500">
+                                    Belum ada data dari server atau URL Google Apps Script belum terhubung.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- LEMBAR CETAK DOKUMEN RESMI A4 (BERSIH TANPA LOGO)         -->
+            <!-- ========================================================= -->
+            <div id="print-area" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 print-container">
+                <!-- Kop Dokumen Resmi (Tanpa Logo Sesuai Permintaan) -->
+                <div class="text-center border-b-2 border-slate-900 pb-3.5 mb-5">
+                    <h2 id="print-doc-title" class="text-sm sm:text-base font-bold uppercase tracking-wide text-slate-900">
+                        INSTRUMEN PENILAIAN PERILAKU PENGAWAS SEKOLAH OLEH GURU
+                    </h2>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-700 mt-0.5">
+                        PENILAIAN KINERJA PENGAWAS SEKOLAH (PKPS) TAHUN 2026
+                    </p>
+                </div>
+
+                <!-- Identitas Pengawas & Satuan Pendidikan -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1 text-xs mb-5 bg-slate-50/80 p-3.5 rounded-xl border border-slate-300">
+                    <div class="flex"><span class="w-40 font-semibold text-slate-700 shrink-0">Nama Pengawas</span><span class="mr-2">:</span><span id="p_sup_name" class="font-bold text-slate-900">-</span></div>
+                    <div class="flex"><span class="w-40 font-semibold text-slate-700 shrink-0">Nama Sekolah</span><span class="mr-2">:</span><span id="p_school_name" class="font-bold text-slate-900">-</span></div>
+                    <div class="flex"><span class="w-40 font-semibold text-slate-700 shrink-0">NIP Pengawas</span><span class="mr-2">:</span><span id="p_sup_nip">-</span></div>
+                    <div class="flex"><span class="w-40 font-semibold text-slate-700 shrink-0">NPSN / Kecamatan</span><span class="mr-2">:</span><span id="p_school_meta">-</span></div>
+                    <div class="flex"><span class="w-40 font-semibold text-slate-700 shrink-0">Pangkat / Golongan</span><span class="mr-2">:</span><span id="p_sup_rank">-</span></div>
+                    <div class="flex"><span class="w-40 font-semibold text-slate-700 shrink-0">Kabupaten / Kota</span><span class="mr-2">:</span><span id="p_kabkota">-</span></div>
+                    <div class="flex"><span class="w-40 font-semibold text-slate-700 shrink-0">TMT / Masa Kerja</span><span class="mr-2">:</span><span id="p_sup_tmt_work">-</span></div>
+                    <div class="flex"><span class="w-40 font-semibold text-slate-700 shrink-0">Unit Kerja</span><span class="mr-2">:</span><span id="p_sup_unit">Dinas Pendidikan</span></div>
+                </div>
+
+                <!-- Tabel Lengkap 35 Indikator untuk Cetak -->
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse border border-slate-400 text-xs print-table">
+                        <thead>
+                            <tr class="bg-[#002F6C] text-white">
+                                <th class="border border-slate-400 px-2 py-2 text-center w-9">No</th>
+                                <th class="border border-slate-400 px-3 py-2 text-left">Aspek dan Indikator Perilaku Pengawas Sekolah</th>
+                                <th class="border border-slate-400 px-2.5 py-2 text-center w-32 whitespace-nowrap">Skor (0-2)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="print-indicators-tbody">
+                            <!-- Diisi via JS -->
+                        </tbody>
+                        <tfoot class="bg-slate-100 font-bold">
+                            <tr>
+                                <td colspan="2" class="border border-slate-400 px-3 py-2 text-right">JUMLAH SKOR PEROLEHAN</td>
+                                <td id="p_total_score" class="border border-slate-400 px-2.5 py-2 text-center whitespace-nowrap">0</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="border border-slate-400 px-3 py-2 text-right">SKOR MAKSIMUM (35 Indikator &times; 2)</td>
+                                <td class="border border-slate-400 px-2.5 py-2 text-center whitespace-nowrap">70</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="border border-slate-400 px-3 py-2 text-right">NILAI AKHIR = (Jumlah Skor / 70) &times; 100</td>
+                                <td id="p_final_score" class="border border-slate-400 px-2.5 py-2 text-center whitespace-nowrap">0.00 (Sangat Kurang)</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- Blok Tanda Tangan Resmi (Tanpa Logo) -->
+                <div class="mt-7 flex justify-end avoid-break">
+                    <div class="w-72 text-left text-xs">
+                        <p id="p_ttd_date">Cikalongwetan, 01 Desember 2026</p>
+                        <p id="p_ttd_role" class="font-semibold mt-0.5">Guru</p>
+                        <p id="p_ttd_school" class="font-medium text-slate-800">-</p>
+                        <div class="h-16"></div>
+                        <p id="p_ttd_name" class="font-bold underline">........................................</p>
+                        <p id="p_ttd_nip" class="text-slate-700">NIP. ................................</p>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: PENGATURAN GOOGLE SHEETS & SALIN CODE.GS           -->
+        <!-- ========================================================= -->
+        <section id="view-pengaturan" class="tab-view hidden space-y-6 no-print" style="display:none !important;">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-7 space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="link" class="w-5 h-5 text-[#00449E]"></i>
+                        Konfigurasi Koneksi Google Apps Script Web App
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-1">
+                        Hubungkan aplikasi ini ke Google Spreadsheet Anda agar daftar sekolah pada tab <code class="font-semibold text-[#00449E]">users</code> otomatis dimuat dan seluruh hasil penilaian tersimpan terpusat.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <label for="input_gas_url" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                        URL Web App Google Apps Script (<code class="lowercase font-normal text-slate-500">https://script.google.com/macros/s/.../exec</code>)
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <input type="url" id="input_gas_url" placeholder="Tempel URL Web App hasil Deploy di sini..." class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-mono focus:border-[#00449E] focus:bg-white focus:outline-none">
+                        <button onclick="saveGasUrl()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#00449E] hover:bg-[#002F6C] text-white text-sm font-bold transition shadow-sm">
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            Simpan &amp; Hubungkan
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-500">
+                        Target Spreadsheet: <a href="https://docs.google.com/spreadsheets/d/1pkVKnprmzcWn00QnZlBc6D9ZFyroKOez/edit" target="_blank" class="text-[#00449E] font-semibold underline">Buka Spreadsheet Penilaian Sekolah</a>
+                    </p>
+                </div>
+
+                <!-- Kode Google Apps Script (Code.gs) -->
+                <div class="pt-4 border-t border-slate-100 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900">Kode Backend Google Apps Script (<code>Code.gs</code>)</h3>
+                            <p class="text-xs text-slate-500">Mendukung pembacaan daftar sekolah dari tab <code>users</code>, penyimpanan ke <code>Database_Rekap</code>, serta sinkronisasi ke tab <code>Guru</code>, <code>TU</code>, <code>Pustakawan</code>, dan <code>KS</code>.</p>
+                        </div>
+                        <button onclick="copyGasCode()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#002F6C] text-xs font-bold transition shadow-sm self-start">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            Salin Kode Code.gs (1-Klik)
+                        </button>
+                    </div>
+
+                    <textarea id="gas-code-box" readonly rows="16" class="w-full rounded-2xl border border-slate-300 bg-slate-900 text-emerald-300 font-mono text-xs p-4 leading-relaxed focus:outline-none"></textarea>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Bottom Summary Bar (Biru Persib Theme - No Print) -->
+    <div class="fixed bottom-0 inset-x-0 z-40 bg-[#002F6C]/95 backdrop-blur-md text-white border-t-2 border-amber-400 shadow-2xl no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-4 sm:gap-6 w-full sm:w-auto justify-between sm:justify-start">
+                <div>
+                    <span class="block text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Progress</span>
+                    <span class="text-sm sm:text-base font-extrabold text-white"><span id="float-answered">0</span><span class="text-xs font-normal text-blue-200">/35</span></span>
+                </div>
+                <div class="h-7 w-px bg-white/15"></div>
+                <div>
+                    <span class="block text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Total Skor</span>
+                    <span class="text-sm sm:text-base font-extrabold text-amber-400"><span id="float-total">0</span><span class="text-xs font-normal text-blue-200">/70</span></span>
+                </div>
+                <div class="h-7 w-px bg-white/15"></div>
+                <div>
+                    <span class="block text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Nilai Akhir</span>
+                    <span id="float-final" class="text-sm sm:text-base font-extrabold text-white">0.00</span>
+                </div>
+                <div class="h-7 w-px bg-white/15"></div>
+                <div>
+                    <span class="block text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Predikat</span>
+                    <span id="float-predicate" class="inline-block px-2 py-0.5 rounded-md text-xs font-bold bg-white/15 text-amber-300">Sangat Kurang</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+                <button onclick="submitToGoogleSheets()" id="btn-submit-sheets" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#002F6C] text-xs sm:text-sm font-extrabold shadow-lg transition">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    Kirim
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. KONFIGURASI DEFAULT & DATA MASTER
+        // =========================================================================
+        // Anda dapat menempelkan URL Web App Google Apps Script di bawah ini agar
+        // langsung aktif saat file dibagikan ke seluruh sekolah:
+        const DEFAULT_GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbypg8tcvlqU513HZK3c5HQ5KaywHgf8zppca0iuzVMrBDBXd7QsOSiwf6OVlVaIhphwGQ/exec";
+        const ADMIN_PIN = "Ab0123456"; // Ubah PIN Admin di sini sesuai kebutuhan
+
+        // Data fallback awal sesuai tab `users` pada Google Spreadsheet Anda
+        const FALLBACK_SCHOOLS = [
+            { name: "SDN 2 Rajamandalawetan", npsn: "20206263", district: "Cikalongwetan" },
+            { name: "SDN 1 Rajamandalawetan", npsn: "20206264", district: "Cikalongwetan" }
+        ];
+
+        // Data fallback awal sesuai tab `Pengawas` pada Google Spreadsheet Anda
+        const FALLBACK_SUPERVISORS = [
+            {
+                name: "Dr. Atikah Sari, M.Pd",
+                nip: "197101311993072001",
+                ttl: "Bandung, 31 Januari 1971",
+                rank: "Pembina Utama Muda, IV/C",
+                tmt: "01 - 03 - 2011",
+                work: "15 Tahun 9 Bulan",
+                unit: "Dinas Pendidikan"
+            }
+        ];
+
+        const ROLES_LIST = [
+            { id: "Kepala Sekolah", label: "Kepala Sekolah", sheetTab: "KS", icon: "user-check" },
+            { id: "Guru", label: "Guru", sheetTab: "Guru", icon: "graduation-cap" },
+            { id: "Tenaga Administrasi Sekolah", label: "Tenaga Administrasi", sheetTab: "TU", icon: "briefcase" },
+            { id: "Tenaga Perpustakaan Sekolah", label: "Tenaga Perpustakaan", sheetTab: "Pustakawan", icon: "book-open" }
+        ];
+
+        const ASPECTS_DATA = [
+            {
+                id: "orientasi",
+                title: "A. ORIENTASI LAYANAN",
+                indicators: [
+                    "Pengawas Sekolah bertingkah laku sopan dan ramah terhadap semua Guru, Kepala Sekolah, Tenaga Kependidikan dan Teman Sejawat",
+                    "Pengawas Sekolah ramah dalam berkomunikasi terhadap semua Guru, Kepala Sekolah, Tenaga Kependidikan dan Teman Sejawat",
+                    "Pengawas Sekolah berpenampilan rapi dan sopan",
+                    "Pengawas Sekolah melaksanakan tugas kepengawasan sesuai dengan tanggung jawab dan wewenangnya.",
+                    "Pengawas Sekolah memberikan kesempatan kepada semua Guru, Kepala Sekolah, Tenaga Kependidikan dalam meningkatkan mutu proses pembelajaran",
+                    "Pengawas Sekolah memperlakukan semua Guru, Kepala Sekolah, Tenaga Kependidikan secara adil, memberikan perhatian dan bantuan sesuai kebutuhan masing-masing",
+                    "Pengawas Sekolah mau membagi pengalamannya dengan kolega, termasuk mengundang mereka untuk mengobservasi cara melakukan pengawasan dan pembinaan",
+                    "Pengawas Sekolah menyediakan layanan informasi terkait dengan prestasi, potensi dan kompetensi Guru, Kepala Sekolah, dan Tenaga Kependidikan di wilayah binaan"
+                ]
+            },
+            {
+                id: "integritas",
+                title: "B. INTEGRITAS",
+                indicators: [
+                    "Pengawas Sekolah berperilaku baik dalam menjalankan profesinya sesuai dengan kode etik sebagai Pengawas Sekolah",
+                    "Pengawas Sekolah memanfaatkan waktu luang secara produktif terkait dengan tugasnya.",
+                    "Pengawas Sekolah memberikan kontribusi positif terhadap peningkatan mutu layanan pendidikan",
+                    "Pengawas Sekolah memberikan kontribusi positif terhadap pengembangan sekolah",
+                    "Pengawas Sekolah bangga terhadap profesinya",
+                    "Pengawas Sekolah konsisten antara perkataan dan perbuatan",
+                    "Pengawas Sekolah bersungguh-sungguh dalam melaksanakan tugas jabatannya",
+                    "Pengawas Sekolah bersedia menanggung segala resiko dari pekerjaan yang dilakukannya",
+                    "Pengawas Sekolah bersedia memperbaiki kesalahan",
+                    "Pengawas sekolah memberikan teladan dalam bersikap, berperilaku, dan bertutur kata"
+                ]
+            },
+            {
+                id: "komitmen",
+                title: "C. KOMITMEN",
+                indicators: [
+                    "Pengawas Sekolah melaksanakan prinsip-prinsip Pancasila sebagai dasar ideologi",
+                    "Pengawas Sekolah menjunjung tinggi persatuan dan kesatuan NKRI",
+                    "Pengawas Sekolah menunjukkan apresiasi terhadap keberagaman budaya, suku, ras, dan agama",
+                    "Pengawas Sekolah mengutamakan kepentingan tugas jabatan di atas kepentingan pribadi dan/atau golongan",
+                    "Pengawas Sekolah bekerja keras untuk meningkatkan prestasi belajar peserta didik",
+                    "Pengawas Sekolah bekerja keras tanpa diminta untuk kemajuan satuan pendidikan",
+                    "Pengawas Sekolah melakukan tugas jabatannya dan menerima tanggungjawab lebih dari yang seharusnya diemban"
+                ]
+            },
+            {
+                id: "disiplin",
+                title: "D. DISIPLIN",
+                indicators: [
+                    "Pengawas Sekolah melaksanakan tugas jabatan (menyusun perencanaan, melaksanakan pembinaan, pembimbingan, pemantauan, penilaian, dan membuat laporan kepengawasan) dengan tepat waktu",
+                    "Pengawas Sekolah melaksanakan pembinaan, pembimbingan, pemantauan, penilaian tepat waktu sesuai dengan tugas pokok dan fungsi",
+                    "Pengawas Sekolah meminta ijin dan memberitahu lebih awal, dengan memberikan alasan dan bukti yang sah jika tidak dapat melaksanakan tugas",
+                    "Pengawas Sekolah menyelesaikan tugas lain di luar pelaksanaan pengawasan",
+                    "Pengawas Sekolah memiliki rasa kepemilikan dan memelihara sarana dan prasarana penunjang untuk kepentingan pelaksanaan tugas"
+                ]
+            },
+            {
+                id: "kerjasama",
+                title: "E. KERJASAMA",
+                indicators: [
+                    "Pengawas Sekolah mengembangkan kerjasama dan membina kebersamaan dengan Teman Sejawat",
+                    "Pengawas Sekolah menghormati dan menghargai Teman Sejawat sesuai dengan kondisi dan keberadaan masing-masing",
+                    "Pengawas Sekolah mendiskusikan data dan informasi tentang Guru, Kepala Sekolah, Tenaga Kependidikan dan peserta didik baik dalam pertemuan formal maupun tidak formal kepada Teman Sejawat untuk kepentingan tugas.",
+                    "Pengawas Sekolah berkomunikasi dengan instansi terkait",
+                    "Pengawas Sekolah bersedia menerima masukan dari Guru, Kepala Sekolah, Tenaga Kependidikan dan Peserta Didik baik dalam pertemuan formal maupun tidak formal kepada Teman Sejawat untuk kepentingan tugas"
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 2. STATE APLIKASI
+        // =========================================================================
+        let state = {
+            activeTab: "identitas",
+            gasUrl: DEFAULT_GAS_WEBAPP_URL,
+            schoolsList: [...FALLBACK_SCHOOLS],
+            supervisorsList: [...FALLBACK_SUPERVISORS],
+            selectedSchoolName: FALLBACK_SCHOOLS[0].name,
+            npsn: FALLBACK_SCHOOLS[0].npsn,
+            district: FALLBACK_SCHOOLS[0].district,
+            role: "Guru",
+            evaluatorName: "",
+            evaluatorNip: "",
+            evalDate: "Cikalongwetan, 01 Desember 2026",
+            kabkota: "Bandung Barat",
+            supervisor: { ...FALLBACK_SUPERVISORS[0] },
+            scores: new Array(35).fill(null),
+            dbRecords: [],
+            isAdminUnlocked: false
+        };
+
+        // =========================================================================
+        // 3. KODE APPS SCRIPT (Code.gs) UNTUK TAB 4
+        // =========================================================================
+        const GAS_BACKEND_CODE = `/**
+ * =========================================================================
+ * GOOGLE APPS SCRIPT (Code.gs)
+ * DATABASE PENILAIAN PERILAKU PENGAWAS SEKOLAH TAHUN 2026
+ * - Membaca daftar sekolah dari tab "users" (Kolom A: Nama Sekolah, B: NPSN, C: Kecamatan)
+ * - Menyimpan hasil ke tab "Database_Rekap"
+ * - Menyinkronkan skor ke tab "Guru", "TU", "Pustakawan", dan "KS"
+ * =========================================================================
+ */
+
+const DB_SHEET_NAME = 'Database_Rekap';
+const USERS_SHEET_NAME = 'users';
+const PENGAWAS_SHEET_NAME = 'Pengawas';
+
+const INDICATOR_ROWS = [
+  14, 15, 16, 17, 18, 19, 20, 21,         // Orientasi Layanan (8)
+  23, 24, 25, 26, 27, 28, 29, 30, 31, 32, // Integritas (10)
+  34, 35, 36, 37, 38, 39, 40,             // Komitmen (7)
+  42, 43, 44, 45, 46,                     // Disiplin (5)
+  48, 49, 50, 51, 52                      // Kerjasama (5)
+];
+
+const ROLE_SHEET_MAP = {
+  'Guru': 'Guru',
+  'Tenaga Administrasi Sekolah': 'TU',
+  'Tenaga Perpustakaan Sekolah': 'Pustakawan',
+  'Kepala Sekolah': 'KS'
+};
+
+function getSchoolsFromUsersSheet(ss) {
+  const userSheet = ss.getSheetByName(USERS_SHEET_NAME) || ss.getSheetByName('Users');
+  if (!userSheet) return [];
+  const lastRow = userSheet.getLastRow();
+  if (lastRow < 2) return [];
+
+  const values = userSheet.getRange(2, 1, lastRow - 1, 3).getValues();
+  const schools = [];
+  values.forEach(row => {
+    const name = String(row[0] || '').trim();
+    if (name) {
+      schools.push({
+        name: name,
+        npsn: String(row[1] || '').trim(),
+        district: String(row[2] || '').trim()
+      });
+    }
+  });
+  return schools;
+}
+
+function getSupervisorsFromSheet(ss) {
+  const supSheet = ss.getSheetByName(PENGAWAS_SHEET_NAME) || ss.getSheetByName('pengawas');
+  if (!supSheet) return [];
+  const lastRow = supSheet.getLastRow();
+  if (lastRow < 2) return [];
+
+  const values = supSheet.getRange(2, 1, lastRow - 1, 6).getDisplayValues();
+  const supervisors = [];
+  values.forEach(row => {
+    const name = String(row[0] || '').trim();
+    if (name) {
+      supervisors.push({
+        name: name,
+        nip: String(row[1] || '').trim(),
+        ttl: String(row[2] || '').trim(),
+        rank: String(row[3] || '').trim(),
+        tmt: String(row[4] || '').trim(),
+        work: String(row[5] || '').trim(),
+        unit: 'Dinas Pendidikan'
+      });
+    }
+  });
+  return supervisors;
+}
+
+function getOrCreateDbSheet(ss) {
+  let sheet = ss.getSheetByName(DB_SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(DB_SHEET_NAME);
+    const headers = [
+      'ID Transaksi', 'Waktu Kirim', 'Nama Sekolah', 'NPSN', 'Kecamatan',
+      'Peran Penilai', 'Nama Penilai', 'NIP Penilai',
+      'Nama Pengawas', 'NIP Pengawas', 'Pangkat/Gol Pengawas',
+      'Skor Orientasi (Max 16)', 'Skor Integritas (Max 20)', 'Skor Komitmen (Max 14)',
+      'Skor Disiplin (Max 10)', 'Skor Kerjasama (Max 10)',
+      'Total Skor', 'Skor Maksimum', 'Nilai Akhir', 'Predikat'
+    ];
+    for (let i = 1; i <= 35; i++) headers.push('Q' + i);
+    sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+    sheet.getRange(1, 1, 1, headers.length)
+      .setFontWeight('bold')
+      .setBackground('#002F6C')
+      .setFontColor('#ffffff');
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function doGet(e) {
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const schools = getSchoolsFromUsersSheet(ss);
+    const supervisors = getSupervisorsFromSheet(ss);
+    const dbSheet = getOrCreateDbSheet(ss);
+    const lastRow = dbSheet.getLastRow();
+    const records = [];
+
+    if (lastRow > 1) {
+      const data = dbSheet.getRange(2, 1, lastRow - 1, 55).getValues();
+      data.forEach(row => {
+        if (!row[0]) return;
+        records.push({
+          id: row[0],
+          timestamp: row[1],
+          schoolName: row[2],
+          npsn: row[3],
+          district: row[4],
+          role: row[5],
+          evaluatorName: row[6],
+          evaluatorNip: row[7],
+          supervisorName: row[8],
+          supervisorNip: row[9],
+          supervisorRank: row[10],
+          aspek_orientasi: row[11],
+          aspek_integritas: row[12],
+          aspek_komitmen: row[13],
+          aspek_disiplin: row[14],
+          aspek_kerjasama: row[15],
+          totalScore: row[16],
+          maxScore: row[17],
+          finalScore: row[18],
+          predicate: row[19],
+          scores: row.slice(20, 55)
+        });
+      });
+    }
+
+    return ContentService.createTextOutput(
+      JSON.stringify({ status: 'success', schools: schools, supervisors: supervisors, records: records.reverse() })
+    ).setMimeType(ContentService.MimeType.JSON);
+
+  } catch (err) {
+    return ContentService.createTextOutput(
+      JSON.stringify({ status: 'error', message: err.toString() })
+    ).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.tryLock(15000);
+
+  try {
+    const payload = JSON.parse(e.postData ? e.postData.contents : '{}');
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const dbSheet = getOrCreateDbSheet(ss);
+
+    const id = 'PKPS-' + new Date().getTime();
+    const timestamp = Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd HH:mm:ss');
+    const scores = Array.isArray(payload.scores) ? payload.scores : new Array(35).fill(0);
+
+    dbSheet.appendRow([
+      id,
+      timestamp,
+      payload.schoolName || '',
+      payload.npsn || '',
+      payload.district || '',
+      payload.role || '',
+      payload.evaluatorName || '',
+      payload.evaluatorNip || '',
+      payload.supervisorName || '',
+      payload.supervisorNip || '',
+      payload.supervisorRank || '',
+      payload.aspek_orientasi || 0,
+      payload.aspek_integritas || 0,
+      payload.aspek_komitmen || 0,
+      payload.aspek_disiplin || 0,
+      payload.aspek_kerjasama || 0,
+      payload.totalScore || 0,
+      payload.maxScore || 70,
+      payload.finalScore || 0,
+      payload.predicate || '',
+      ...scores
+    ]);
+
+    const targetTab = ROLE_SHEET_MAP[payload.role];
+    if (targetTab) {
+      const formSheet = ss.getSheetByName(targetTab);
+      if (formSheet) {
+        if (payload.supervisorName) formSheet.getRange('E4').setValue(': ' + payload.supervisorName);
+        if (payload.supervisorNip)  formSheet.getRange('E5').setValue(': ' + payload.supervisorNip);
+        if (payload.supervisorTtl)  formSheet.getRange('E6').setValue(': ' + payload.supervisorTtl);
+        if (payload.supervisorRank) formSheet.getRange('E7').setValue(': ' + payload.supervisorRank);
+        if (payload.supervisorTmt)  formSheet.getRange('E8').setValue(': ' + payload.supervisorTmt);
+        if (payload.supervisorWork) formSheet.getRange('E9').setValue(': ' + payload.supervisorWork);
+
+        INDICATOR_ROWS.forEach((rowNum, idx) => {
+          const val = Number(scores[idx] || 0);
+          formSheet.getRange(rowNum, 11).setValue(val);
+          formSheet.getRange(rowNum, 12).setValue(val);
+        });
+
+        formSheet.getRange('K53').setValue(payload.totalScore || 0);
+        formSheet.getRange('K54').setValue(payload.maxScore || 70);
+        formSheet.getRange('K55').setValue(payload.finalScore || 0);
+        formSheet.getRange('K56').setValue(payload.predicate || '');
+      }
+    }
+
+    return ContentService.createTextOutput(
+      JSON.stringify({ status: 'success', id: id, timestamp: timestamp })
+    ).setMimeType(ContentService.MimeType.JSON);
+
+  } catch (err) {
+    return ContentService.createTextOutput(
+      JSON.stringify({ status: 'error', message: err.toString() })
+    ).setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}`;
+
+        // =========================================================================
+        // 4. UTILITAS UI & NOTIFIKASI
+        // =========================================================================
+        function showToast(message, isError = false) {
+            const toast = document.getElementById("toast");
+            const box = document.getElementById("toast-box");
+            const icon = document.getElementById("toast-icon");
+            const msg = document.getElementById("toast-message");
+
+            msg.textContent = message;
+            if (isError) {
+                box.className = "bg-rose-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 border border-rose-400";
+                icon.setAttribute("data-lucide", "alert-circle");
+                icon.className = "w-5 h-5 text-rose-300 shrink-0";
+            } else {
+                box.className = "bg-[#002F6C] text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 border border-amber-400/50";
+                icon.setAttribute("data-lucide", "check-circle-2");
+                icon.className = "w-5 h-5 text-amber-400 shrink-0";
+            }
+            lucide.createIcons();
+
+            toast.classList.remove("-translate-y-24", "opacity-0");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add("-translate-y-24", "opacity-0");
+            }, 3200);
+        }
+
+        function updateConnectionBadge(connected, labelText) {
+            const dot = document.getElementById("connection-dot");
+            const text = document.getElementById("connection-text");
+            if (connected) {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+                text.textContent = labelText || "Terhubung Google Sheets";
+            } else {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse";
+                text.textContent = labelText || "Mode Lokal / Fallback";
+            }
+        }
+
+        // =========================================================================
+        // 5. SINKRONISASI SEKOLAH DARI TAB `users` GOOGLE SHEETS
+        // =========================================================================
+        function renderSchoolDropdown() {
+            const select = document.getElementById("select_school");
+            if (!select) return;
+
+            select.innerHTML = state.schoolsList.map(s => {
+                const selected = s.name === state.selectedSchoolName ? "selected" : "";
+                return `<option value="${escapeHtml(s.name)}" ${selected}>${escapeHtml(s.name)} (NPSN: ${escapeHtml(s.npsn || "-")})</option>`;
+            }).join("");
+
+            // Pastikan NPSN dan Kecamatan sinkron dengan item terpilih
+            handleSchoolSelect(select.value);
+        }
+
+        function handleSchoolSelect(schoolName) {
+            state.selectedSchoolName = schoolName;
+            const found = state.schoolsList.find(s => s.name === schoolName);
+            if (found) {
+                state.npsn = found.npsn || "";
+                state.district = found.district || "";
+            } else {
+                state.npsn = "";
+                state.district = "";
+            }
+            document.getElementById("input_npsn").value = state.npsn;
+            document.getElementById("input_district").value = state.district;
+            updatePrintPreview();
+        }
+
+        function hideInitialLoading() {
+            const overlay = document.getElementById("initial-loading-overlay");
+            if (!overlay || overlay.classList.contains("hidden")) return;
+            overlay.classList.add("opacity-0", "pointer-events-none");
+            setTimeout(() => {
+                overlay.classList.add("hidden");
+            }, 500);
+        }
+
+        async function fetchSchoolsFromSheets(manualTrigger = false) {
+            if (!state.gasUrl) {
+                state.schoolsList = [...FALLBACK_SCHOOLS];
+                renderSchoolDropdown();
+                updateConnectionBadge(false, "Mode Lokal (2 Sekolah Tab users)");
+                hideInitialLoading();
+                if (manualTrigger) {
+                    showToast("URL Google Apps Script belum diisi di Tab 4. Menampilkan daftar sekolah default.", true);
+                }
+                return;
+            }
+
+            const btn = document.getElementById("btn-reload-schools");
+            if (btn) btn.disabled = true;
+
+            try {
+                const res = await fetch(state.gasUrl, { method: "GET" });
+                const data = await res.json();
+                if (data.status === "success") {
+                    if (Array.isArray(data.schools) && data.schools.length > 0) {
+                        state.schoolsList = data.schools;
+                        if (!state.schoolsList.some(s => s.name === state.selectedSchoolName)) {
+                            state.selectedSchoolName = state.schoolsList[0].name;
+                        }
+                        renderSchoolDropdown();
+                        document.getElementById("school-source-hint").innerHTML =
+                            `<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                             <span class="text-emerald-700 font-medium">Berhasil memuat <strong>${data.schools.length} sekolah</strong> dari <strong>Users</strong> Database.</span>`;
+                    }
+                    if (Array.isArray(data.supervisors) && data.supervisors.length > 0) {
+                        state.supervisorsList = data.supervisors;
+                        if (!state.supervisorsList.some(sup => sup.name === state.supervisor.name)) {
+                            state.supervisor = { ...state.supervisorsList[0] };
+                        }
+                        renderSupervisorDropdown();
+                        document.getElementById("supervisor-source-hint").innerHTML =
+                            `<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                             <span class="text-emerald-700 font-medium">Berhasil memuat <strong>${data.supervisors.length} </strong> data <strong>Pengawas</strong>.</span>`;
+                    }
+                    if (Array.isArray(data.records)) {
+                        state.dbRecords = data.records;
+                        populateFilterOptions();
+                        renderDatabaseTable();
+                    }
+                    updateConnectionBadge(true, "Terhubung");
+                    if (manualTrigger) showToast(`Data diperbarui (${state.schoolsList.length} sekolah, ${state.supervisorsList.length} pengawas)!`);
+                } else {
+                    throw new Error(data.message || "Gagal mengambil data");
+                }
+            } catch (err) {
+                console.error(err);
+                updateConnectionBadge(false, "Gagal Koneksi Sheets");
+                if (manualTrigger) showToast("Gagal memuat dari Google Sheets. Pastikan URL Web App & izin akses 'Anyone' sudah benar.", true);
+            } finally {
+                if (btn) btn.disabled = false;
+                hideInitialLoading();
+                lucide.createIcons();
+            }
+        }
+
+        // =========================================================================
+        // 6. PERAN PENILAI & PENGAWAS SEKOLAH
+        // =========================================================================
+        function renderRoleSelector() {
+            const grid = document.getElementById("role-selector-grid");
+            grid.innerHTML = ROLES_LIST.map(r => {
+                const active = state.role === r.id;
+                return `
+                    <button type="button" onclick="selectRole('${r.id}')"
+                        class="flex items-center gap-3 p-3 rounded-2xl border-2 text-left transition ${
+                            active
+                                ? "border-[#00449E] bg-blue-50/90 text-[#002F6C] shadow-sm"
+                                : "border-slate-200 bg-white text-slate-700 hover:border-blue-300"
+                        }">
+                        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                            active ? "bg-[#00449E] text-amber-400" : "bg-slate-100 text-slate-500"
+                        }">
+                            <i data-lucide="${r.icon}" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs sm:text-sm font-bold">${r.label}</div>
+                            <div class="text-[10px] text-slate-500">Target Tab: ${r.sheetTab}</div>
+                        </div>
+                    </button>
+                `;
+            }).join("");
+            lucide.createIcons();
+        }
+
+        function selectRole(roleId) {
+            state.role = roleId;
+            renderRoleSelector();
+            updatePrintPreview();
+        }
+
+        function renderSupervisorDropdown() {
+            const select = document.getElementById("select_supervisor");
+            if (!select) return;
+
+            select.innerHTML = state.supervisorsList.map(sup => {
+                const selected = sup.name === state.supervisor.name ? "selected" : "";
+                return `<option value="${escapeHtml(sup.name)}" ${selected}>${escapeHtml(sup.name)} (NIP: ${escapeHtml(sup.nip || "-")})</option>`;
+            }).join("");
+
+            handleSupervisorSelect(select.value);
+        }
+
+        function handleSupervisorSelect(supName) {
+            const found = state.supervisorsList.find(s => s.name === supName);
+            if (found) {
+                state.supervisor = { ...found, unit: found.unit || "Dinas Pendidikan" };
+            }
+            populateSupervisorInputs();
+            updatePrintPreview();
+        }
+
+        function populateSupervisorInputs() {
+            document.getElementById("input_sup_nip").value = state.supervisor.nip || "";
+            document.getElementById("input_sup_rank").value = state.supervisor.rank || "";
+            document.getElementById("input_sup_ttl").value = state.supervisor.ttl || "";
+            document.getElementById("input_sup_tmt").value = state.supervisor.tmt || "";
+            document.getElementById("input_sup_work").value = state.supervisor.work || "";
+            document.getElementById("input_sup_unit").value = state.supervisor.unit || "Dinas Pendidikan";
+        }
+
+        function syncFormState() {
+            state.evaluatorName = document.getElementById("input_evaluator_name").value;
+            state.evaluatorNip = document.getElementById("input_evaluator_nip").value;
+            state.evalDate = document.getElementById("input_eval_date").value;
+            state.kabkota = document.getElementById("input_kabkota").value;
+
+            updatePrintPreview();
+        }
+
+        // =========================================================================
+        // 7. FORMULIR 35 INDIKATOR & PERHITUNGAN SKOR
+        // =========================================================================
+        function renderIndicatorsForm() {
+            const container = document.getElementById("aspects-container");
+            let globalIdx = 0;
+
+            container.innerHTML = ASPECTS_DATA.map((aspect, aIdx) => {
+                const maxAspectScore = aspect.indicators.length * 2;
+                const currentAspectScore = aspect.indicators.reduce((acc, _, i) => {
+                    const val = state.scores[globalIdx + i];
+                    return acc + (val !== null ? Number(val) : 0);
+                }, 0);
+
+                const rowsHtml = aspect.indicators.map((text, i) => {
+                    const qIndex = globalIdx + i;
+                    const currentVal = state.scores[qIndex];
+                    return `
+                        <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-blue-50/30 transition">
+                            <div class="flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-slate-100 text-[#002F6C] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                    ${i + 1}
+                                </span>
+                                <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${escapeHtml(text)}</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                                ${[0, 1, 2].map(scoreVal => `
+                                    <div>
+                                        <input type="radio"
+                                               name="q_${qIndex}"
+                                               id="q_${qIndex}_${scoreVal}"
+                                               value="${scoreVal}"
+                                               ${currentVal === scoreVal ? "checked" : ""}
+                                               onchange="setScore(${qIndex}, ${scoreVal})"
+                                               class="sr-only score-radio score-radio-${scoreVal}">
+                                        <label for="q_${qIndex}_${scoreVal}"
+                                               class="w-10 h-10 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-sm flex items-center justify-center cursor-pointer hover:border-[#00449E] transition select-none">
+                                            ${scoreVal}
+                                        </label>
+                                    </div>
+                                `).join("")}
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+                globalIdx += aspect.indicators.length;
+
+                return `
+                    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-gradient-to-r from-[#002F6C] to-[#00449E] px-5 sm:px-6 py-3.5 flex items-center justify-between text-white">
+                            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide">${aspect.title}</h3>
+                            <span id="badge-aspect-${aspect.id}" class="px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-bold border border-white/20">
+                                Skor: ${currentAspectScore} / ${maxAspectScore}
+                            </span>
+                        </div>
+                        <div class="divide-y divide-slate-100">
+                            ${rowsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function setScore(qIndex, val) {
+            state.scores[qIndex] = Number(val);
+            updateAllStats();
+        }
+
+        function fillAllScores(val) {
+            state.scores = new Array(35).fill(Number(val));
+            renderIndicatorsForm();
+            updateAllStats();
+            showToast(`Seluruh 35 indikator diisi dengan skor ${val}.`);
+        }
+
+        function resetScores() {
+            state.scores = new Array(35).fill(null);
+            renderIndicatorsForm();
+            updateAllStats();
+            showToast("Seluruh skor indikator telah direset.");
+        }
+
+        function getPredicate(finalScore) {
+            if (finalScore >= 91) return "Sangat Baik";
+            if (finalScore >= 76) return "Baik";
+            if (finalScore >= 61) return "Cukup";
+            if (finalScore >= 51) return "Kurang";
+            return "Sangat Kurang";
+        }
+
+        function computeStats() {
+            let answered = 0;
+            let totalScore = 0;
+            const aspectScores = {};
+            let idx = 0;
+
+            ASPECTS_DATA.forEach(aspect => {
+                let s = 0;
+                aspect.indicators.forEach(() => {
+                    if (state.scores[idx] !== null) {
+                        answered++;
+                        s += Number(state.scores[idx]);
+                    }
+                    idx++;
+                });
+                aspectScores[aspect.id] = s;
+                totalScore += s;
+            });
+
+            const finalScore = Number(((totalScore / 70) * 100).toFixed(2));
+            const predicate = getPredicate(finalScore);
+
+            return { answered, totalScore, finalScore, predicate, aspectScores };
+        }
+
+        function updateAllStats() {
+            const stats = computeStats();
+
+            // Update badge tiap aspek
+            ASPECTS_DATA.forEach(aspect => {
+                const el = document.getElementById(`badge-aspect-${aspect.id}`);
+                if (el) {
+                    el.textContent = `Skor: ${stats.aspectScores[aspect.id]} / ${aspect.indicators.length * 2}`;
+                }
+            });
+
+            // Update floating bar & tab badge
+            document.getElementById("float-answered").textContent = stats.answered;
+            document.getElementById("float-total").textContent = stats.totalScore;
+            document.getElementById("float-final").textContent = stats.finalScore.toFixed(2);
+            document.getElementById("float-predicate").textContent = stats.predicate;
+            document.getElementById("tab-badge-progress").textContent = `${stats.answered}/35`;
+
+            updatePrintPreview();
+        }
+
+        // =========================================================================
+        // 8. KIRIM DATA KE GOOGLE SHEETS & REKAPITULASI LIVE
+        // =========================================================================
+        async function submitToGoogleSheets() {
+            const stats = computeStats();
+
+            if (!state.selectedSchoolName) {
+                switchTab("identitas");
+                showToast("Silakan pilih Nama Sekolah terlebih dahulu.", true);
+                return;
+            }
+            if (!state.evaluatorName.trim()) {
+                switchTab("identitas");
+                document.getElementById("input_evaluator_name").focus();
+                showToast("Silakan isi Nama Lengkap Penilai terlebih dahulu.", true);
+                return;
+            }
+            if (stats.answered < 35) {
+                switchTab("instrumen");
+                showToast(`Masih ada ${35 - stats.answered} indikator yang belum diberi skor.`, true);
+                return;
+            }
+            if (!state.gasUrl) {
+                showToast("Koneksi server belum terkonfigurasi.", true);
+                return;
+            }
+
+            const btn = document.getElementById("btn-submit-sheets");
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Mengirim ke Sheets...`;
+            lucide.createIcons();
+
+            const payload = {
+                schoolName: state.selectedSchoolName,
+                npsn: state.npsn,
+                district: state.district,
+                role: state.role,
+                evaluatorName: state.evaluatorName.trim(),
+                evaluatorNip: state.evaluatorNip.trim() || "-",
+                supervisorName: state.supervisor.name,
+                supervisorNip: state.supervisor.nip,
+                supervisorRank: state.supervisor.rank,
+                supervisorTtl: state.supervisor.ttl,
+                supervisorTmt: state.supervisor.tmt,
+                supervisorWork: state.supervisor.work,
+                aspek_orientasi: stats.aspectScores.orientasi,
+                aspek_integritas: stats.aspectScores.integritas,
+                aspek_komitmen: stats.aspectScores.komitmen,
+                aspek_disiplin: stats.aspectScores.disiplin,
+                aspek_kerjasama: stats.aspectScores.kerjasama,
+                totalScore: stats.totalScore,
+                maxScore: 70,
+                finalScore: stats.finalScore,
+                predicate: stats.predicate,
+                scores: state.scores.map(v => Number(v || 0))
+            };
+
+            try {
+                const response = await fetch(state.gasUrl, {
+                    method: "POST",
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    showToast(`Terima kasih! Penilaian berhasil terkirim ke database. (ID: ${result.id})`);
+                    await fetchDatabaseRecords(false);
+                } else {
+                    throw new Error(result.message || "Gagal menyimpan data");
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Gagal mengirim data ke Google Sheets. Periksa koneksi & URL Web App.", true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+                lucide.createIcons();
+            }
+        }
+
+        async function fetchDatabaseRecords(manual = false) {
+            if (!state.gasUrl) {
+                if (manual) showToast("URL Google Apps Script belum diisi di Tab 4.", true);
+                return;
+            }
+            try {
+                const res = await fetch(state.gasUrl, { method: "GET" });
+                const data = await res.json();
+                if (data.status === "success") {
+                    if (Array.isArray(data.schools) && data.schools.length > 0) {
+                        state.schoolsList = data.schools;
+                        renderSchoolDropdown();
+                    }
+                    if (Array.isArray(data.supervisors) && data.supervisors.length > 0) {
+                        state.supervisorsList = data.supervisors;
+                        renderSupervisorDropdown();
+                    }
+                    state.dbRecords = Array.isArray(data.records) ? data.records : [];
+                    populateFilterOptions();
+                    renderDatabaseTable();
+                    updateConnectionBadge(true, "Terhubung Google Sheets");
+                    if (manual) showToast(`Data rekap berhasil direfresh (${state.dbRecords.length} entri).`);
+                }
+            } catch (err) {
+                console.error(err);
+                if (manual) showToast("Gagal mengambil data rekap dari Google Sheets.", true);
+            }
+        }
+
+        function populateFilterOptions() {
+            const schoolSelect = document.getElementById("filter_school");
+            const supSelect = document.getElementById("filter_supervisor");
+
+            const uniqueSchools = [...new Set([
+                ...state.schoolsList.map(s => s.name),
+                ...state.dbRecords.map(r => r.schoolName).filter(Boolean)
+            ])];
+
+            const uniqueSups = [...new Set(state.dbRecords.map(r => r.supervisorName).filter(Boolean))];
+
+            schoolSelect.innerHTML = `<option value="">Semua Sekolah (${uniqueSchools.length})</option>` +
+                uniqueSchools.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+
+            supSelect.innerHTML = `<option value="">Semua Pengawas (${uniqueSups.length})</option>` +
+                uniqueSups.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+        }
+
+        function renderDatabaseTable() {
+            const tbody = document.getElementById("db-records-tbody");
+            const fSchool = document.getElementById("filter_school").value;
+            const fSup = document.getElementById("filter_supervisor").value;
+            const fRole = document.getElementById("filter_role").value;
+
+            const filtered = state.dbRecords.filter(r => {
+                if (fSchool && r.schoolName !== fSchool) return false;
+                if (fSup && r.supervisorName !== fSup) return false;
+                if (fRole && r.role !== fRole) return false;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="px-4 py-8 text-center text-slate-500">
+                            Belum ada rekaman penilaian yang sesuai filter.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(r => `
+                <tr class="hover:bg-blue-50/40 transition">
+                    <td class="px-3.5 py-3">
+                        <div class="font-bold text-slate-800">${escapeHtml(r.id)}</div>
+                        <div class="text-[11px] text-slate-500">${escapeHtml(r.timestamp)}</div>
+                    </td>
+                    <td class="px-3.5 py-3">
+                        <div class="font-bold text-[#002F6C]">${escapeHtml(r.schoolName)}</div>
+                        <div class="text-[11px] text-slate-500">NPSN: ${escapeHtml(r.npsn || "-")} &bull; Kec. ${escapeHtml(r.district || "-")}</div>
+                    </td>
+                    <td class="px-3.5 py-3">
+                        <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-100 text-[#002F6C] mb-0.5">${escapeHtml(r.role)}</span>
+                        <div class="font-semibold text-slate-800">${escapeHtml(r.evaluatorName)}</div>
+                        <div class="text-[11px] text-slate-500">NIP: ${escapeHtml(r.evaluatorNip || "-")}</div>
+                    </td>
+                    <td class="px-3.5 py-3">
+                        <div class="font-semibold text-slate-800">${escapeHtml(r.supervisorName)}</div>
+                        <div class="text-[11px] text-slate-500">${escapeHtml(r.supervisorNip || "-")}</div>
+                    </td>
+                    <td class="px-3.5 py-3 text-center font-bold text-slate-900">${r.totalScore} / 70</td>
+                    <td class="px-3.5 py-3 text-center font-extrabold text-[#00449E]">${Number(r.finalScore).toFixed(2)}</td>
+                    <td class="px-3.5 py-3 text-center">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
+                            ${escapeHtml(r.predicate)}
+                        </span>
+                    </td>
+                    <td class="px-3.5 py-3 text-center">
+                        <button type="button" onclick="printRecordById('${escapeHtml(r.id)}')"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#002F6C] text-[11px] font-bold shadow-sm transition">
+                            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                            Cetak
+                        </button>
+                    </td>
+                </tr>
+            `).join("");
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 9. PREVIEW LEMBAR CETAK RESMI (TANPA LOGO)
+        // =========================================================================
+        function updatePrintPreview() {
+            const stats = computeStats();
+            const roleUpper = state.role.toUpperCase();
+
+            document.getElementById("print-doc-title").textContent =
+                `INSTRUMEN PENILAIAN PERILAKU PENGAWAS SEKOLAH OLEH ${roleUpper}`;
+
+            document.getElementById("p_sup_name").textContent = state.supervisor.name || "-";
+            document.getElementById("p_sup_nip").textContent = state.supervisor.nip || "-";
+            document.getElementById("p_sup_rank").textContent = state.supervisor.rank || "-";
+            document.getElementById("p_sup_tmt_work").textContent = `${state.supervisor.tmt || "-"} (${state.supervisor.work || "-"})`;
+            document.getElementById("p_sup_unit").textContent = state.supervisor.unit || "Dinas Pendidikan";
+
+            document.getElementById("p_school_name").textContent = state.selectedSchoolName || "-";
+            document.getElementById("p_school_meta").textContent = `${state.npsn || "-"} / Kec. ${state.district || "-"}`;
+            document.getElementById("p_kabkota").textContent = state.kabkota || "-";
+
+            // Render baris indikator untuk cetak
+            const tbody = document.getElementById("print-indicators-tbody");
+            let idx = 0;
+            let html = "";
+
+            ASPECTS_DATA.forEach(aspect => {
+                html += `
+                    <tr class="bg-slate-100 font-bold">
+                        <td colspan="2" class="border border-slate-400 px-3 py-1.5 text-slate-900">${aspect.title}</td>
+                        <td class="border border-slate-400 px-2.5 py-1.5 text-center text-slate-900 whitespace-nowrap">${stats.aspectScores[aspect.id]} / ${aspect.indicators.length * 2}</td>
+                    </tr>
+                `;
+                aspect.indicators.forEach((text, i) => {
+                    const val = state.scores[idx];
+                    html += `
+                        <tr>
+                            <td class="border border-slate-400 px-2 py-1 text-center">${i + 1}</td>
+                            <td class="border border-slate-400 px-3 py-1">${escapeHtml(text)}</td>
+                            <td class="border border-slate-400 px-2 py-1 text-center font-bold">${val !== null ? val : "-"}</td>
+                        </tr>
+                    `;
+                    idx++;
+                });
+            });
+
+            tbody.innerHTML = html;
+            document.getElementById("p_total_score").textContent = stats.totalScore;
+            document.getElementById("p_final_score").textContent = `${stats.finalScore.toFixed(2)} (${stats.predicate})`;
+
+            document.getElementById("p_ttd_date").textContent = state.evalDate || "Cikalongwetan, 01 Desember 2026";
+            document.getElementById("p_ttd_role").textContent = state.role;
+            document.getElementById("p_ttd_school").textContent = state.selectedSchoolName || "-";
+            document.getElementById("p_ttd_name").textContent = state.evaluatorName.trim() || "........................................";
+            document.getElementById("p_ttd_nip").textContent = `NIP. ${state.evaluatorNip.trim() || "................................"}`;
+        }
+
+        function formatIndoDateFromTimestamp(ts) {
+            if (!ts) return state.evalDate || "Cikalongwetan, 01 Desember 2026";
+            const d = new Date(ts);
+            if (isNaN(d.getTime())) return state.evalDate || "Cikalongwetan, 01 Desember 2026";
+            const bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            const tgl = String(d.getDate()).padStart(2, "0");
+            const bln = bulan[d.getMonth()];
+            const thn = d.getFullYear();
+            return `Cikalongwetan, ${tgl} ${bln} ${thn}`;
+        }
+
+        function printRecordById(recordId) {
+            const rec = state.dbRecords.find(item => String(item.id) === String(recordId));
+            if (!rec) {
+                showToast("Data rekaman tidak ditemukan.", true);
+                return;
+            }
+
+            // Sinkronkan data sekolah & pengawas dari master jika tersedia agar detail lengkap (TTL, TMT, Masa Kerja) ikut tercetak
+            const matchedSchool = state.schoolsList.find(s => s.name === rec.schoolName);
+            if (matchedSchool) {
+                state.selectedSchoolName = matchedSchool.name;
+                state.npsn = matchedSchool.npsn || rec.npsn || "";
+                state.district = matchedSchool.district || rec.district || "";
+            } else {
+                state.selectedSchoolName = rec.schoolName || "";
+                state.npsn = rec.npsn || "";
+                state.district = rec.district || "";
+            }
+
+            const matchedSup = state.supervisorsList.find(sup => sup.name === rec.supervisorName);
+            if (matchedSup) {
+                state.supervisor = { ...matchedSup, unit: matchedSup.unit || "Dinas Pendidikan" };
+            } else {
+                state.supervisor = {
+                    ...state.supervisor,
+                    name: rec.supervisorName || "-",
+                    nip: rec.supervisorNip || "-",
+                    rank: rec.supervisorRank || "-"
+                };
+            }
+
+            state.role = rec.role || "Guru";
+            state.evaluatorName = rec.evaluatorName || "";
+            state.evaluatorNip = rec.evaluatorNip || "-";
+            state.evalDate = formatIndoDateFromTimestamp(rec.timestamp);
+
+            if (Array.isArray(rec.scores) && rec.scores.length === 35) {
+                state.scores = rec.scores.map(v => Number(v || 0));
+            }
+
+            // Perbarui tampilan form & preview cetak dengan data rekaman terpilih
+            renderSchoolDropdown();
+            renderSupervisorDropdown();
+            renderRoleSelector();
+            document.getElementById("input_evaluator_name").value = state.evaluatorName;
+            document.getElementById("input_evaluator_nip").value = state.evaluatorNip;
+            document.getElementById("input_eval_date").value = state.evalDate;
+            renderIndicatorsForm();
+            updateAllStats();
+            updatePrintPreview();
+
+            setTimeout(() => window.print(), 250);
+        }
+
+        function printDocument() {
+            updatePrintPreview();
+            if (!state.isAdminUnlocked) {
+                switchTab("rekap");
+                showToast("Masukkan PIN Admin terlebih dahulu untuk mencetak dokumen.", true);
+                return;
+            }
+            if (state.activeTab !== "rekap") {
+                switchTab("rekap");
+                setTimeout(() => window.print(), 250);
+            } else {
+                window.print();
+            }
+        }
+
+        function unlockAdminRekap(e) {
+            if (e) e.preventDefault();
+            const input = document.getElementById("input_admin_pin");
+            if (input.value.trim() === ADMIN_PIN) {
+                state.isAdminUnlocked = true;
+                input.value = "";
+                document.getElementById("admin-lock-screen").classList.add("hidden");
+                document.getElementById("admin-rekap-content").classList.remove("hidden");
+                updatePrintPreview();
+                fetchDatabaseRecords(false);
+                showToast("Akses Admin terbuka.");
+            } else {
+                showToast("PIN Admin salah! Silakan coba lagi.", true);
+                input.value = "";
+                input.focus();
+            }
+        }
+
+        function lockAdminRekap() {
+            state.isAdminUnlocked = false;
+            document.getElementById("admin-rekap-content").classList.add("hidden");
+            document.getElementById("admin-lock-screen").classList.remove("hidden");
+            showToast("Tab Rekapitulasi dikunci kembali.");
+        }
+
+        // =========================================================================
+        // 10. NAVIGASI TAB & PENGATURAN GAS URL
+        // =========================================================================
+        function switchTab(tabId) {
+            state.activeTab = tabId;
+
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                btn.classList.remove("bg-amber-400", "text-[#002F6C]", "shadow-md");
+                btn.classList.add("text-blue-100", "hover:bg-white/10", "hover:text-white");
+            });
+
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove("text-blue-100", "hover:bg-white/10", "hover:text-white");
+                activeBtn.classList.add("bg-amber-400", "text-[#002F6C]", "shadow-md");
+            }
+
+            document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
+            document.getElementById(`view-${tabId}`).classList.remove("hidden");
+
+            if (tabId === "instrumen") {
+                document.getElementById("form-badge-role").textContent = `Peran: ${state.role}`;
+                document.getElementById("form-badge-school").textContent = `Sekolah: ${state.selectedSchoolName || "-"}`;
+            } else if (tabId === "rekap") {
+                if (state.isAdminUnlocked) {
+                    document.getElementById("admin-lock-screen").classList.add("hidden");
+                    document.getElementById("admin-rekap-content").classList.remove("hidden");
+                    updatePrintPreview();
+                } else {
+                    document.getElementById("admin-rekap-content").classList.add("hidden");
+                    document.getElementById("admin-lock-screen").classList.remove("hidden");
+                    setTimeout(() => {
+                        const pinEl = document.getElementById("input_admin_pin");
+                        if (pinEl) pinEl.focus();
+                    }, 100);
+                }
+            }
+
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function saveGasUrl() {
+            const url = document.getElementById("input_gas_url").value.trim();
+            state.gasUrl = url;
+            localStorage.setItem("pkps_gas_url_2026", url);
+            if (url) {
+                showToast("URL Web App disimpan. Menghubungkan ke Google Sheets...");
+                fetchSchoolsFromSheets(true);
+            } else {
+                updateConnectionBadge(false, "Mode Lokal / Fallback");
+                showToast("URL dikosongkan. Menggunakan daftar sekolah default.");
+            }
+        }
+
+        function copyGasCode() {
+            const box = document.getElementById("gas-code-box");
+            box.select();
+            document.execCommand("copy");
+            showToast("Kode Code.gs berhasil disalin ke clipboard!");
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // =========================================================================
+        // INISIALISASI SAAT HALAMAN DIMUAT
+        // =========================================================================
+        window.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("gas-code-box").value = GAS_BACKEND_CODE;
+            document.getElementById("input_gas_url").value = state.gasUrl;
+
+            renderSchoolDropdown();
+            renderSupervisorDropdown();
+            renderRoleSelector();
+            renderIndicatorsForm();
+            updateAllStats();
+            switchTab("identitas");
+
+            if (state.gasUrl) {
+                // Pengaman maksimal 12 detik jika jaringan sangat lambat agar layar tetap terbuka
+                setTimeout(hideInitialLoading, 12000);
+                fetchSchoolsFromSheets(false);
+            } else {
+                updateConnectionBadge(false, "Mode Lokal (2 Sekolah Tab users)");
+                hideInitialLoading();
+            }
+        });
+    </script>
+</body>
+</html>
